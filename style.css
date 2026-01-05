@@ -1,0 +1,448 @@
+/* 
+   Nesal Harvest Ventures Ltd - Official Stylesheet 2026
+   Branding: Climate-Smart, Quality, Community
+*/
+
+/* 1. GLOBAL VARIABLES & RESET */
+:root {
+    --primary: #2d5a27;       /* Deep Forest Green */
+    --primary-light: #4CAF50; /* Fresh Leaf Green */
+    --accent: #d97706;        /* Sunbaked Harvest Orange */
+    --soil: #3e2723;          /* Deep Soil Brown */
+    --cream: #fdfcf8;         /* Natural Paper White */
+    --white: #ffffff;
+    --glass: rgba(45, 90, 39, 0.96);
+    --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-md: 0 12px 30px rgba(0,0,0,0.1);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--soil);
+    background-color: var(--cream);
+    padding-top: 80px; /* Offset for fixed header */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 40px;
+    font-weight: 800;
+}
+
+/* 2. HEADER & NAVIGATION */
+header {
+    background-color: var(--glass);
+    backdrop-filter: blur(12px);
+    color: var(--white);
+    padding: 12px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo-img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.brand h1 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    max-width: 200px;
+    line-height: 1.2;
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    opacity: 0.9;
+}
+
+.nav-menu a:hover {
+    color: var(--accent);
+    opacity: 1;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: var(--white);
+    margin: 5px 0;
+    border-radius: 3px;
+}
+
+/* 3. HERO SECTION */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(46,125,50,0.2), rgba(46,125,50,0.1)), 
+                url('pictures/seedfarm.jpeg') center/cover no-repeat fixed;
+    color: var(--white);
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 60px 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.hero h2 {
+    color: var(--white);
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.lead {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    color: rgba(255,255,255,0.95);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.cta-btn, .ghost-btn {
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.cta-btn {
+    background-color: var(--white);
+    color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.ghost-btn {
+    border: 2px solid rgba(255,255,255,0.8);
+    color: var(--white);
+}
+
+.cta-btn:hover {
+    transform: translateY(-4px);
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+.ghost-btn:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--white);
+}
+
+/* 4. ABOUT SECTION */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 50px;
+    align-items: start;
+}
+
+.about-text h3 {
+    margin-top: 30px;
+    color: var(--primary);
+    font-size: 1.4rem;
+}
+
+.about-images .card {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.about-images .img-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.about-images .thumb {
+    flex: 1;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.about-images .thumb:hover {
+    transform: scale(1.05);
+}
+
+/* 5. SERVICES GRID */
+.bg-light { background-color: #f2f7f2; }
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-item {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(46, 125, 50, 0.05);
+    transition: var(--transition);
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-light);
+}
+
+.service-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.service-item h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+/* 6. IMPACT & SDGs */
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.impact-item {
+    background: var(--white);
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    border-top: 5px solid var(--primary);
+}
+
+.impact-item h3 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.impact-sdgs {
+    grid-column: 1 / -1;
+    padding: 40px;
+    background: linear-gradient(135deg, #C5E1A5 0%, #a8d575 100%);
+    border-radius: 24px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.sdg-list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.sdg {
+    background: var(--white);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+/* 7. CONTACT & MAP */
+.contact-info {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-info ul {
+    list-style: none;
+    display: inline-block;
+    text-align: left;
+    background: var(--cream);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+.map {
+    margin-top: 50px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 8px solid var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+/* 8. ANIMATIONS & RESPONSIVE */
+.animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 992px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-content { padding: 40px 20px; }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; /* Logic for JS Toggle */
+    }
+    
+    .hamburger { display: block; }
+    
+    .hero-cta { flex-direction: column; }
+    
+    .cta-btn, .ghost-btn { margin-right: 0; width: 100%; }
+
+    .impact-sdgs { padding: 25px; }
+}
+/* --- MOBILE MENU OVERLAY (Required for your JS) --- */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: block; /* Overriding previous display: none */
+        position: fixed;
+        top: 80px; /* Height of your header */
+        left: 0;
+        right: 0;
+        background: var(--glass);
+        backdrop-filter: blur(15px);
+        height: 0; /* Hidden by default */
+        overflow: hidden;
+        transition: height 0.4s ease-in-out;
+        z-index: 999;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* When JS adds the .active class */
+    .nav-menu.active {
+        height: 350px; /* Adjust based on your number of links */
+        padding: 40px 0;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    /* Hamburger Animation (Optional but professional) */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    .hamburger span {
+        transition: var(--transition);
+    }
+}
